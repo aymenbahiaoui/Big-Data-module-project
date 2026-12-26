@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MovieRecom - Votre cinéma personnalisé</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a class="logo" href="#home" onclick="showPage('home')">
+            🎬 Movie<span>Recom</span>
+        </a>
+
+        <nav>
+            <button class="nav-btn active" data-page="home">Accueil</button>
+            <button class="nav-btn" data-page="catalogue">Catalogue</button>
+            <button class="nav-btn" data-page="ratings">Évaluations</button>
+            <button class="nav-btn" data-page="recommendations">Recommandations</button>
+            <button class="nav-btn" data-page="stats">Statistiques</button>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ACCUEIL -->
+        <section id="home" class="page active">
+
+            <div class="hero">
+                <span class="tag">MONGODB × NEO4J</span>
+
+                <h1>Découvrez votre prochain<br>
+                    <span>film préféré.</span>
+                </h1>
+
+                <p>
+                    Explorez des milliers de films et profitez
+                    de recommandations personnalisées selon vos goûts.
+                </p>
+
+                <div class="actions">
+                    <button class="primary" onclick="showPage('catalogue')">
+                        Explorer le catalogue
+                    </button>
+
+                    <button class="secondary" onclick="showPage('recommendations')">
+                        Mes recommandations
+                    </button>
+                </div>
+            </div>
+
+            <div id="homeStats" class="stats-grid"></div>
+
+            <h2>🔥 Les films les mieux notés</h2>
+
+            <div id="homeMovies" class="movie-grid"></div>
+
+        </section>
+
+        <!-- CATALOGUE -->
+        <section id="catalogue" class="page">
+
+            <h1>Catalogue des films</h1>
+            <p class="subtitle">Explorez notre collection MovieLens.</p>
+
+            <div class="filters">
+
+                <input type="search" id="searchMovie"
+                       placeholder="Rechercher un film...">
+
+                <select id="genreFilter">
+                    <option value="">Tous les genres</option>
+                </select>
+
+                <button class="primary" onclick="loadMovies(1)">
+                    Rechercher
+                </button>
+
+            </div>
+
+            <p id="movieCount" class="subtitle"></p>
+
+            <div id="movieList" class="movie-grid"></div>
+
+            <div class="pagination">
+                <button id="prevPage" class="secondary" onclick="changePage(-1)">
+                    ← Précédent
+                </button>
+
+                <span id="pageInfo"></span>
+
+                <button id="nextPage" class="secondary" onclick="changePage(1)">
+                    Suivant →
+                </button>
+            </div>
+
+        </section>
+
+        <!-- EVALUATIONS -->
+        <section id="ratings" class="page">
+
+            <h1>Mes évaluations</h1>
+            <p class="subtitle">Ajoutez, modifiez ou supprimez vos notes.</p>
+
+            <div class="panel">
+
+                <h2>Évaluer un film</h2>
+
+                <form id="ratingForm">
+
+                    <label for="ratingUser">Utilisateur</label>
+                    <select id="ratingUser" required></select>
+
+                    <label for="ratingMovieSearch">Rechercher un film</label>
+                    <input type="search" id="ratingMovieSearch"
+                           placeholder="Exemple : Toy Story">
+
+                    <label for="ratingMovie">Film</label>
+                    <select id="ratingMovie" required></select>
+
+                    <label for="ratingValue">Note sur 5</label>
+
+                    <select id="ratingValue" required>
+                        <option value="0.5">0.5 / 5</option>
+                        <option value="1">1 / 5</option>
+                        <option value="1.5">1.5 / 5</option>
+                        <option value="2">2 / 5</option>
+                        <option value="2.5">2.5 / 5</option>
+                        <option value="3">3 / 5</option>
+                        <option value="3.5">3.5 / 5</option>
+                        <option value="4">4 / 5</option>
+                        <option value="4.5">4.5 / 5</option>
+                        <option value="5">5 / 5</option>
+                    </select>
+
+                    <button type="submit" class="primary">
+                        Enregistrer l'évaluation
+                    </button>
+
+                </form>
+            </div>
+
+            <h2>Historique des évaluations</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Film</th>
+                            <th>Genres</th>
+                            <th>Note</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ratingsList"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- RECOMMANDATIONS -->
+        <section id="recommendations" class="page">
+
+            <h1>Recommandations personnalisées</h1>
+
+            <p class="subtitle">
+                Découvrez des films sélectionnés grâce à Neo4j
+                et au filtrage collaboratif.
+            </p>
+
+            <div class="panel filters">
+
+                <select id="recommendationUser"></select>
+
+                <button class="primary" onclick="loadRecommendations()">
+                    ✨ Générer les recommandations
+                </button>
+
+            </div>
+
+            <div id="recommendationList" class="movie-grid"></div>
+
+        </section>
+
+        <!-- STATISTIQUES -->
+        <section id="stats" class="page">
+
+            <h1>Tableau de bord</h1>
+            <p class="subtitle">Analyse des données MovieLens avec MongoDB.</p>
+
+            <div id="statsCards" class="stats-grid"></div>
+
+            <div class="panel">
+                <h2>Genres les plus populaires</h2>
+                <div id="genresChart"></div>
+            </div>
+
+            <div class="panel">
+
+                <h2>Top 10 des films les mieux notés</h2>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rang</th>
+                                <th>Film</th>
+                                <th>Note moyenne</th>
+                                <th>Évaluations</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="topMovies"></tbody>
+                    </table>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- DETAILS D'UN FILM -->
+    <div id="movieModal" class="modal">
+        <div class="modal-content">
+
+            <button class="close-btn" onclick="closeModal()">×</button>
+
+            <div id="movieDetails"></div>
+
+        </div>
+    </div>
+
+    <!-- NOTIFICATIONS -->
+    <div id="toast" class="toast"></div>
+
+    <footer>
+        <strong>MovieRecom</strong>
+        <p>Projet NoSQL — MongoDB, Neo4j, Node.js et Express</p>
+        <p>Dataset MovieLens Latest Small</p>
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
