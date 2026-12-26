@@ -1,4 +1,4 @@
-# MovieRecom
+# Big Data Module Project: Movie Recommendation System
 
 Système de recommandation de films, réalisé dans le cadre du module Big Data.
 
